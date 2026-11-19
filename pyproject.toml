@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automata-extended"
+version = "0.1.0"
+description = "Pedagogical extensions of automata-lib 9.2.0: algorithms, grammars, regex derivatives, visualisation."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "automata-lib==9.2.0",
+    "pygraphviz",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+automata-extended = "automata_extended:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# embedded HTML/CSS/JS template
+"src/automata_extensions/fa/mixins/visualisation.py" = ["E501"]
