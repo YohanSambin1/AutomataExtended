@@ -1,0 +1,23 @@
+"""``ExtendedFA``: the common layer shared by ExtendedDFA / ExtendedNFA / ExtendedGNFA."""
+
+from __future__ import annotations
+
+from automata.fa.fa import FA
+
+from automata_extensions.fa.mixins.core import CoreMixin
+
+
+class ExtendedFA(
+    CoreMixin,
+    FA,
+):
+    """Abstract base of the extended finite automata.
+
+    About 95 % of the algorithms live here (or in its mixins), written once for
+    DFA, NFA and GNFA. Only what depends on determinism or ε-transitions is
+    specialised in ``ExtendedDFA`` / ``ExtendedNFA``. No method mutates ``self``:
+    transformations return a *new* extended automaton so calls can be chained,
+    e.g. ``dfa.reverse().determinize().minimize()``.
+    """
+
+    __slots__ = ()
