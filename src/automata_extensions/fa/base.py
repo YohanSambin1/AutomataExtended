@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from automata.fa.fa import FA
 
+from automata_extensions.fa.mixins.analyse import AnalyseMixin
 from automata_extensions.fa.mixins.core import CoreMixin
 
 
 class ExtendedFA(
+    AnalyseMixin,
     CoreMixin,
     FA,
 ):
