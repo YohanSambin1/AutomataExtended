@@ -6,10 +6,12 @@ from automata.fa.fa import FA
 
 from automata_extensions.fa.mixins.analyse import AnalyseMixin
 from automata_extensions.fa.mixins.core import CoreMixin
+from automata_extensions.fa.mixins.operations import OperationsMixin
 
 
 class ExtendedFA(
     AnalyseMixin,
+    OperationsMixin,
     CoreMixin,
     FA,
 ):
