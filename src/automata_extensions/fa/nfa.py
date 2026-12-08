@@ -9,7 +9,7 @@ from automata_extensions.fa.mixins.grammaire import GrammaireNFAMixin
 from automata_extensions.fa.mixins.non_deterministe import NonDeterministeMixin
 
 
-class ExtendedNFA(NonDeterministeMixin, ExtendedFA, NFA):
+class ExtendedNFA(GrammaireNFAMixin, NonDeterministeMixin, ExtendedFA, NFA):
     """Nondeterministic finite automaton (ε-transitions allowed) with the extensions."""
 
     __slots__ = ()
