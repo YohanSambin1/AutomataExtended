@@ -10,6 +10,7 @@ from automata_extensions.fa.mixins.core import CoreMixin
 from automata_extensions.fa.mixins.grammaire import GrammaireMixin
 from automata_extensions.fa.mixins.operations import OperationsMixin
 from automata_extensions.fa.mixins.visualisation import VisualisationMixin
+from automata_extensions.fa.mixins.visualisation_3d import Visualisation3DMixin
 
 
 class ExtendedFA(
@@ -18,6 +19,7 @@ class ExtendedFA(
     GrammaireMixin,
     OperationsMixin,
     VisualisationMixin,
+    Visualisation3DMixin,
     CoreMixin,
     FA,
 ):
