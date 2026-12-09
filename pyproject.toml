@@ -18,6 +18,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
+# 3D view: ExtendedFA.show_3d() / render_3d()
+3d = ["panda3d"]
 
 [project.scripts]
 automata-extended = "automata_extended:main"
